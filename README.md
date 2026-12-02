@@ -1,4 +1,4 @@
-# EventHub – Playwright Automation Framework
+# EventHub – Playwright Automation Framework.
 
 EventHub is an event management application used to practice and demonstrate real-world test automation using Playwright and JavaScript.
 
