@@ -1,17 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-/**
- * @see https://playwright.dev/docs/test-configuration
- */
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -40,55 +29,49 @@ export default defineConfig({
 
   /* Run authentication setup before tests that use the saved session. */
   projects: [
-    {
-      name: 'setup',
-      testMatch: /auth\.setup\.js/
-    },
-    {
-      name: 'chromium',
-      dependencies: ['setup'],
-      use: {
-        ...devices['Desktop Chrome'],
-        storageState: 'auth/user.json'
-      }
-    },
+  // 1. Setup project
+  {
+    name: 'setup',
+    testMatch: /auth\.setup\.js/,
+  },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+  // 2. UI tests
+  {
+    name: 'chromium',
+    testMatch: /tests\/ui\/.*\.spec\.js/,
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    dependencies: ['setup'],
 
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: 'auth/user.json'
+    }
+  },
 
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
+  // 3. API tests
+  {
+    name: 'api',
+    testMatch: /tests\/api\/.*\.spec\.js/,
+
+    use: {
+      ...devices['Desktop Chrome'],
+    }
+  },
+
+  // 4. Integration tests
+  {
+    name: 'integration',
+    testMatch: /tests\/integration\/.*\.spec\.js/,
+
+    dependencies: ['setup'],
+
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: 'auth/user.json'
+    }
+  }
+
   ],
 
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });
 
