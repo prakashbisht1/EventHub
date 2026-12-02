@@ -1,0 +1,1 @@
+export const API_URL = 'https://api.eventhub.rahulshettyacademy.com/api';
