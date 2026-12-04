@@ -1,6 +1,6 @@
 import {AddEventPage} from '../pages/AddEventPage.js'
 import {RegistrationPage} from '../pages/RegistrationPage.js'
-import {SearchPage} from '../pages/SearchPage.js'
+import {Booking} from '../pages/Booking.js'
 
 export const eventFixture = async({page},use)=>
 {
@@ -16,10 +16,10 @@ export const registerFixture = async({page},use)=>
 
 }
 
-export const searchFixture = async({page},use)=>
+export const bookingFixture = async({page},use)=>
 {
-     const searchpage = new SearchPage(page)
-     await use(searchpage)
+     const booking = new Booking(page)
+     await use(booking)
 
 }
 

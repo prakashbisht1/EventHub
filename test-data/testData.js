@@ -48,9 +48,14 @@ eventDetails:{
     eventSeats: '200'
 },
 
-SearchEvent:{
+bookingDetails:{
 
-    eventName: "Hollywood Monsoon Night — Los Angeles"
+    eventName: "World Tech Summit",
+    customerName: `Rakesh-${Date.now()}`,
+    customerEmail: `Rakesh@gm.com`,
+    customerPhone: Math.floor(1000000000 + Math.random() * 9000000000),
+    confirmMsg: "Booking Confirmed! 🎉"
+
     
 }
 

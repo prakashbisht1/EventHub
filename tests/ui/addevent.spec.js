@@ -2,6 +2,7 @@ import { test, expect } from '../../fixture/customFixture.js';
 
 test('add a new event', async({page, eventpage, testdata})=>
 {
+
     await page.goto('/')
     await eventpage.addEvent(
     testdata.eventDetails.eventName,
