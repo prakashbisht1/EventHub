@@ -11,22 +11,22 @@ export const testData={
 
 firstTimeRegister:{
 
-    user: `prkash${Date.now()}@gmail.com`,
-    pass: 'India@123',
-    confirmPass: 'India@123'
+    user: `${process.env.reg_email}${Date.now()}@gmail.com`,
+    pass: process.env.reg_pass,
+    confirmPass: process.env.confirmpass,
 },
 
 alreadyRegistered:{
 
-    user: 'prakash@gmail.com',
-    pass: 'India@123',
-    confirmPass: 'India@123',
+    user: process.env.login_email,
+    pass: process.env.login_pass,
+    confirmPass: process.env.confirmpass,
 },
 
 validLogin:{
 
-    user: 'prakash@gmail.com',
-    pass: 'India@123'
+    user: process.env.login_email,
+    pass: process.env.login_pass,
 },
 
 invalidLogin: {

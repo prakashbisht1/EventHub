@@ -21,8 +21,7 @@ test('Register as first time user', async({loginpage, registerpage, testdata})=>
 test('Register user with already registered email', async({loginpage, registerpage, testdata})=>
 {
 
-       await loginpage.goto()
-    
+        await loginpage.goto()
         await registerpage.registerUser(
         testdata.alreadyRegistered.user,
         testdata.alreadyRegistered.pass,
