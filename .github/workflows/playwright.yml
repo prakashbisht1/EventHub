@@ -12,10 +12,10 @@ jobs:
   UI-Tests:
     runs-on: ubuntu-latest
 
-    # strategy:
-    #   fail-fast: false
-    #   matrix:
-    #     shard: [1, 2, 3, 4]
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
 
     env:
       BASE_URL: ${{ vars.BASE_URL }}
