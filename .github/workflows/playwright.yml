@@ -56,6 +56,9 @@ jobs:
 
     env:
       API_URL: ${{ vars.API_URL }}
+      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+      LOGIN_PASS: ${{ secrets.LOGIN_PASS }}
+      REG_PASS: ${{ secrets.REG_PASS }}
 
     steps:
       - name: Checkout Code
@@ -88,6 +91,9 @@ jobs:
     env:
       BASE_URL: ${{ vars.BASE_URL }}
       API_URL: ${{ vars.API_URL }}
+      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+      LOGIN_PASS: ${{ secrets.LOGIN_PASS }}
+      REG_PASS: ${{ secrets.REG_PASS }}
 
     steps:
       - name: Checkout Code
