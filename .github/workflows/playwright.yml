@@ -19,11 +19,9 @@ jobs:
 
     env:
       BASE_URL: ${{ vars.BASE_URL }}
-      login_email: ${{ secrets.login_email }}
-      login_pass: ${{ secrets.login_pass }}
-      reg_email: ${{ secrets.reg_email }}
-      reg_pass: ${{ secrets.reg_pass }}
-      confirmpass: ${{ secrets.confirmpass}}
+      LOGIN_EMAIL: ${{ secrets.LOGIN_EMAIL }}
+      LOGIN_PASS: ${{ secrets.LOGIN_PASS }}
+      REG_PASS: ${{ secrets.REG_PASS }}
 
     steps:
       - name: Checkout Code
